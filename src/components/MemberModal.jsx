@@ -240,6 +240,9 @@ function MusicSection({ music }) {
   )
 }
 
+// En los recuadros, "194 h" y "13 min" no se separan: si no entra todo en un renglón, corta entre las dos partes
+const nb = (t) => String(t).replace(/(\d) (h|min|días?)\b/g, '$1\u00a0$2')
+
 export default function MemberModal({ member, members = [], masters = [], connections, icons, onClose }) {
   const statusById = Object.fromEntries(members.map((m) => [m.id, m.status]))
   const medals = RECORDS.filter((r) => member.medals?.includes(r.id))
@@ -281,11 +284,11 @@ export default function MemberModal({ member, members = [], masters = [], connec
       <ConnectionChips list={connections} />
 
       <dl className="tiles">
-        <div className="tile"><dd>{fmtHours(member.hours)}</dd><dt>En voz en total</dt></div>
-        <div className="tile"><dd>{fmtHours(member.week)}</dd><dt>Últimos 7 días</dt></div>
-        <div className="tile"><dd>{fmtHours(member.today ?? 0)}</dd><dt>Hoy</dt></div>
-        <div className="tile"><dd>{member.streak} {member.streak === 1 ? 'día' : 'días'}</dd><dt>Racha</dt></div>
-        <div className="tile"><dd>{fmtHours(member.rancho)}</dd><dt>Rancho aparte</dt></div>
+        <div className="tile"><dd>{nb(fmtHours(member.hours))}</dd><dt>En voz en total</dt></div>
+        <div className="tile"><dd>{nb(fmtHours(member.week))}</dd><dt>Últimos 7 días</dt></div>
+        <div className="tile"><dd>{nb(fmtHours(member.today ?? 0))}</dd><dt>Hoy</dt></div>
+        <div className="tile"><dd>{nb(`${member.streak} ${member.streak === 1 ? 'día' : 'días'}`)}</dd><dt>Racha</dt></div>
+        <div className="tile"><dd>{nb(fmtHours(member.rancho))}</dd><dt>Rancho aparte</dt></div>
       </dl>
 
       {medals.length > 0 && (
@@ -308,9 +311,9 @@ export default function MemberModal({ member, members = [], masters = [], connec
         {s && s.count > 0 ? (
           <>
             <dl className="tiles" style={{ marginBottom: 14 }}>
-              <div className="tile"><dd>{s.count}</dd><dt>Sesiones registradas</dt></div>
-              <div className="tile"><dd>{fmtHours(s.average)}</dd><dt>Duración promedio</dt></div>
-              <div className="tile"><dd>{fmtHours(s.longest)}</dd><dt>La más larga</dt></div>
+              <div className="tile"><dd>{nb(s.count)}</dd><dt>Sesiones registradas</dt></div>
+              <div className="tile"><dd>{nb(fmtHours(s.average))}</dd><dt>Duración promedio</dt></div>
+              <div className="tile"><dd>{nb(fmtHours(s.longest))}</dd><dt>La más larga</dt></div>
             </dl>
             <SessionList recent={s.recent} icons={icons} />
           </>
