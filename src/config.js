@@ -7,4 +7,6 @@ export const SERVER = {
   invite: 'https://discord.gg/TU-INVITE',
   // Dirección de Nonogram Zone (Cloudflare Pages). Cambiala cuando tengas la definitiva.
   nonogram: 'https://nonogram-zone.gamingzone.workers.dev',
+  // Dirección de Monopolio del Janeo (el juego de mesa online)
+  monopolio: 'https://monopolio-del-janeo.gamingzone.workers.dev',
 }
