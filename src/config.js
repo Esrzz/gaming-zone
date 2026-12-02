@@ -9,6 +9,6 @@ export const SERVER = {
   nonogram: 'https://nonogram-zone.gamingzone.workers.dev',
   // Dirección de Monopolio del Janeo (el juego de mesa online)
   monopolio: 'https://monopolio-del-janeo.gamingzone.workers.dev',
-  // Dirección de Into the darkness. Vacía = el acceso directo del menú de perfil se ve pero todavía no lleva a ningún lado.
-  darkness: '',
+  // Dirección de Into the darkness (el Worker sirve el juego y su servidor). Vacía = el acceso directo no lleva a ningún lado.
+  darkness: 'https://into-the-darkness-api.gamingzone.workers.dev',
 }
