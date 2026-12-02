@@ -25,6 +25,7 @@ export default function AccountMenu({ me, hasConnections, onOpenProfile, onRemov
   const withSession = (site) => (token ? `${site}#gz_login=${encodeURIComponent(token)}` : site)
   const nonogramHref = withSession(SERVER.nonogram)
   const monopolioHref = withSession(SERVER.monopolio)
+  const darknessHref = SERVER.darkness ? withSession(SERVER.darkness) : null
 
   const run = (fn) => () => {
     setOpen(false)
@@ -45,6 +46,12 @@ export default function AccountMenu({ me, hasConnections, onOpenProfile, onRemov
           <button type="button" onClick={run(onOpenProfile)}>Mi perfil</button>
           <a href={nonogramHref} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>Nonogram Zone ↗</a>
           <a href={monopolioHref} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>Monopolio del Janeo ↗</a>
+          {darknessHref ? (
+            <a className="account-dark" href={darknessHref} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>Into the darkness ↗</a>
+          ) : (
+            // Todavía sin dirección: se ve, pero no lleva a ningún lado
+            <button type="button" className="account-dark" aria-disabled="true" onClick={() => setOpen(false)}>Into the darkness</button>
+          )}
           {hasConnections && <button type="button" onClick={run(onRemoveConnections)}>Quitar mis conexiones</button>}
           <button type="button" onClick={run(onLogout)}>Cerrar sesión</button>
         </div>
