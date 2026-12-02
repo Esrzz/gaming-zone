@@ -10,5 +10,5 @@ export const SERVER = {
   // Dirección de Monopolio del Janeo (el juego de mesa online)
   monopolio: 'https://monopolio-del-janeo.gamingzone.workers.dev',
   // Dirección de Into the darkness. Vacía = el acceso directo del menú de perfil se ve pero todavía no lleva a ningún lado.
-  darkness: '',
+  darkness: 'http://localhost:5173,https://into-the-darkness-api.gamingzone.workers.dev',
 }
