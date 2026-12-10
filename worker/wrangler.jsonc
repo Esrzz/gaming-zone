@@ -19,9 +19,9 @@
 		 "DISCORD_CLIENT_ID": "1571243643816247397",
 		 // Dirección de tu página, sin barra final
     	"SITE_URL": "https://gamingzonestattracker.gamingzone.workers.dev/",
-		// Otras páginas que usan este inicio de sesión (Nonogram Zone, Monopolio del Janeo e Into the darkness, más
-		// localhost:5173 para probar Into the darkness con npm run dev), separadas por coma, sin barra final
-		"EXTRA_SITES": "https://nonogram-zone.gamingzone.workers.dev,https://monopolio-del-janeo.gamingzone.workers.dev,https://into-the-darkness-api.gamingzone.workers.dev,http://localhost:5173"
+		// Otras páginas que usan este inicio de sesión (Nonogram Zone, Monopolio del Janeo y darkness survivors, más
+		// localhost:5173 para probar darkness survivors con npm run dev), separadas por coma, sin barra final
+		"EXTRA_SITES": "https://nonogram-zone.gamingzone.workers.dev,https://monopolio-del-janeo.gamingzone.workers.dev,https://darkness-survivors.gamingzone.workers.dev,http://localhost:5173"
 		// Qué token de Discord puede mandar datos. Lo podés generar en: "DISCORD_CLIENT_ID": "PEGAR_ACA_EL_APPLICATION_ID",		
 	}
 }
