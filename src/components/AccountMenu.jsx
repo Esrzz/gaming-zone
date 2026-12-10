@@ -47,10 +47,10 @@ export default function AccountMenu({ me, hasConnections, onOpenProfile, onRemov
           <a href={nonogramHref} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>Nonogram Zone ↗</a>
           <a href={monopolioHref} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>Monopolio del Janeo ↗</a>
           {darknessHref ? (
-            <a className="account-dark" href={darknessHref} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>Into the darkness ↗</a>
+            <a className="account-dark" href={darknessHref} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>Darkness Survivors ↗</a>
           ) : (
             // Todavía sin dirección: se ve, pero no lleva a ningún lado
-            <button type="button" className="account-dark" aria-disabled="true" onClick={() => setOpen(false)}>Into the darkness</button>
+            <button type="button" className="account-dark" aria-disabled="true" onClick={() => setOpen(false)}>Darkness Survivors</button>
           )}
           {hasConnections && <button type="button" onClick={run(onRemoveConnections)}>Quitar mis conexiones</button>}
           <button type="button" onClick={run(onLogout)}>Cerrar sesión</button>
